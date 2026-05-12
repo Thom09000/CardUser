@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import './App.css'
-import Card from './Card.jsx'
+import Card from './components/Card'
+import Like from './components/Like'
 
 const USERS = [
   {
@@ -25,17 +27,33 @@ const USERS = [
   }
 ]
 
+//------------COMPOSANT APP---------------------------
 function App() {
+//----------------------------------------------------
 
+//---------------UseState------------------------
+const [search, setSearch]=useState("")
+//-----------------------------------------------
+
+const USERS_LIST = USERS.filter((element) => {
+  if (!element.pseudo.includes(search)) {
+    return false
+  } else {
+    return true
+  }
+})
   return (
     <>
       {USERS.length > 0 ? <h1>Liste des utilisateurs</h1> : <h1>Aucun utilisateur à afficher</h1>}
       {USERS.length > 0 && <p>Il y a {USERS.length} utilisateurs inscrits</p>}
-      {USERS.map((user,index)=>{
-          return <Card key={index} user={user} />
+      <input type="text" onChange={(event) => setSearch(event.target.value)}/>
+      {USERS_LIST.map((user,index)=>{
+      return <Card key={index} user={user} />
       })}
+
     </>
   )
 }
+
 
 export default App

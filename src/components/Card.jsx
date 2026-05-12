@@ -1,6 +1,11 @@
 import './Card.css'
+import Like from './Like'
 
+
+//-------------------COMPOSANT CARD-------------------------
 function Card({user}){
+//----------------------------------------------------------
+
     function handleMouseOver(event){
         event.target.classList.add("border")
     }
@@ -14,6 +19,7 @@ function Card({user}){
         <h2 onMouseOver={event => event.stopPropagation()} onMouseLeave={event => event.stopPropagation()}>{user.pseudo}</h2>
         <h3 onMouseOver={event => event.stopPropagation()} onMouseLeave={event => event.stopPropagation()}>{user.email}</h3>
         <p onMouseOver={event => event.stopPropagation()} onMouseLeave={event => event.stopPropagation()}>{user.description}</p>
+        <Like /> 
     </article>
 }
 
