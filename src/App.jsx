@@ -36,7 +36,7 @@ const [search, setSearch]=useState("")
 //-----------------------------------------------
 
 const USERS_LIST = USERS.filter((element) => {
-  if (!element.pseudo.includes(search)) {
+  if (!element.pseudo.toLowerCase().includes(search.toLowerCase())) {
     return false
   } else {
     return true
