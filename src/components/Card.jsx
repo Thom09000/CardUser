@@ -1,11 +1,19 @@
 import './Card.css'
 
 function Card({user}){
-    return <article className={"card "+user.sexe}>
-        <img src={user.image} alt="avatar utilisateur" />
-        <h2>{user.pseudo}</h2>
-        <h3>{user.email}</h3>
-        <p>{user.description}</p>
+    function handleMouseOver(event){
+        event.target.classList.add("border")
+    }
+
+    function handleMouseLeave(event){
+        event.target.classList.remove("border")
+    }
+
+    return <article className={"card "+user.sexe} onMouseOver={event => handleMouseOver(event)} onMouseLeave={event => handleMouseLeave(event)}>
+        <img src={user.image} alt="avatar utilisateur" onMouseOver={event => event.stopPropagation()} onMouseLeave={event => event.stopPropagation()} />
+        <h2 onMouseOver={event => event.stopPropagation()} onMouseLeave={event => event.stopPropagation()}>{user.pseudo}</h2>
+        <h3 onMouseOver={event => event.stopPropagation()} onMouseLeave={event => event.stopPropagation()}>{user.email}</h3>
+        <p onMouseOver={event => event.stopPropagation()} onMouseLeave={event => event.stopPropagation()}>{user.description}</p>
     </article>
 }
 
